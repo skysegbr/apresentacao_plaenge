@@ -1,0 +1,12 @@
+.p-cover { background: #111416; color: #fff; }
+.p-cover__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.p-cover__wash { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,9,10,.92) 0%, rgba(7,9,10,.55) 45%, rgba(7,9,10,.18) 100%); }
+.p-cover__grain { position: absolute; inset: 0; opacity: .16; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
+.p-cover__content { position: absolute; left: 112px; top: 86px; z-index: 3; }
+.p-cover__logo { width: 170px; height: auto; filter: brightness(0) invert(1); margin-bottom: 96px; }
+.p-cover__kicker { margin: 0 0 20px; color: #d7a58b; font-size: 16px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.p-cover__title { margin: 0; font-family: var(--p-serif); font-size: 116px; font-weight: 400; letter-spacing: -.055em; line-height: .88; }
+.p-cover__title em { color: #e7b297; font-weight: 400; }
+.p-cover__rule { width: 470px; height: 1px; margin: 42px 0 20px; background: rgba(255,255,255,.46); transform-origin: left center; }
+.p-cover__hint { margin: 0; color: rgba(255,255,255,.7); font-size: 15px; letter-spacing: .05em; }
+.p-cover__index { position: absolute; right: 70px; bottom: 52px; z-index: 3; color: rgba(255,255,255,.6); font-family: var(--p-serif); font-size: 32px; }

@@ -1,0 +1,13 @@
+.p-essence { padding: 78px 92px 68px; background: var(--p-night); color: #f6f1e8; }
+.p-essence::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px); background-size: 52px 52px; }
+.p-essence__halo { position: absolute; right: -120px; top: -210px; width: 720px; height: 720px; border: 1px solid rgba(213,161,132,.18); border-radius: 50%; box-shadow: 0 0 0 110px rgba(213,161,132,.035), 0 0 0 220px rgba(213,161,132,.025); }
+.p-essence__header { position: relative; z-index: 2; width: 470px; }
+.p-essence .p-section-title { font-size: 76px; }
+.p-essence__values { position: absolute; left: 700px; right: 90px; top: 92px; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.p-essence__value { display: grid; grid-template-columns: 54px 1fr; gap: 18px; min-height: 178px; padding: 28px 0; border-top: 1px solid rgba(255,255,255,.16); }
+.p-essence__number { color: var(--p-copper-light); font-family: var(--p-serif); font-size: 18px; }
+.p-essence__value h3 { margin: 0 0 10px; font-family: var(--p-serif); font-size: 30px; font-weight: 400; }
+.p-essence__value p { margin: 0; max-width: 250px; color: rgba(255,255,255,.55); font-size: 13px; line-height: 1.55; }
+.p-essence__statement { position: absolute; left: 94px; bottom: 74px; z-index: 2; margin: 0; width: 430px; color: rgba(255,255,255,.78); font-family: var(--p-serif); font-size: 25px; line-height: 1.3; }
+.p-essence__statement span { display: block; margin-top: 16px; color: var(--p-copper-light); font-family: var(--p-sans); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.p-essence .p-source { color: rgba(255,255,255,.32); }

@@ -1,0 +1,10 @@
+.p-scale { padding: 74px 82px; background: #ebe5d9; }
+.p-scale__topography { position: absolute; right: -190px; top: -120px; width: 750px; height: 750px; border: 1px solid rgba(167,93,66,.18); border-radius: 47% 53% 66% 34% / 44% 39% 61% 56%; box-shadow: 0 0 0 80px rgba(167,93,66,.04), 0 0 0 160px rgba(167,93,66,.025); transform: rotate(18deg); }
+.p-scale__header { position: relative; z-index: 2; }
+.p-scale__rule { width: 520px; height: 1px; margin-top: 38px; background: rgba(24,23,20,.32); transform-origin: left center; }
+.p-scale__metrics { position: absolute; left: 78px; right: 76px; bottom: 178px; z-index: 2; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.p-scale__metric { min-height: 255px; padding: 34px 32px; border: 1px solid rgba(24,23,20,.14); border-radius: 2px; background: rgba(250,248,242,.7); backdrop-filter: blur(8px); }
+.p-scale__metric .p-animated-number { color: var(--p-copper); font-family: var(--p-serif); font-size: 86px; letter-spacing: -.06em; line-height: .95; white-space: nowrap; }
+.p-scale__metric h3 { margin: 24px 0 8px; font-family: var(--p-serif); font-size: 25px; font-weight: 400; }
+.p-scale__metric p { margin: 0; color: var(--p-ink-soft); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.p-scale__note { position: absolute; left: 82px; bottom: 66px; z-index: 2; width: 980px; margin: 0; color: var(--p-ink-soft); font-size: 15px; line-height: 1.55; }

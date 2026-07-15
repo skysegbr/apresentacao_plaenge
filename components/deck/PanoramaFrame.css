@@ -1,0 +1,24 @@
+.p-panorama { background: #111416; color: white; }
+.p-panorama__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+.p-panorama__wash { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,9,10,.94) 0%, rgba(7,9,10,.63) 50%, rgba(7,9,10,.15) 100%); }
+.p-panorama__grain { position: absolute; inset: 0; opacity: .13; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
+.p-panorama__content { position: absolute; left: 116px; top: 88px; z-index: 3; width: 880px; }
+.p-panorama__logo { width: 174px; filter: brightness(0) invert(1); }
+.p-panorama__kicker { margin: 108px 0 22px; color: #e4ad91; font-size: 16px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.p-panorama__title { margin: 0; font-family: var(--p-serif); font-size: 104px; font-weight: 400; letter-spacing: -.055em; line-height: .9; }
+.p-panorama__title em { color: #efb79a; font-weight: 400; }
+.p-panorama__rule { width: 520px; height: 1px; margin: 44px 0 22px; background: rgba(255,255,255,.48); transform-origin: left center; }
+.p-panorama__closing { width: 610px; margin: 0; color: rgba(255,255,255,.7); font-size: 16px; line-height: 1.55; }
+.p-panorama__index { position: absolute; right: 72px; bottom: 48px; z-index: 3; color: rgba(255,255,255,.52); font-family: var(--p-serif); font-size: 32px; }
+.p-panorama--active .p-panorama__content { animation: p-panorama-content-in 1s .35s both cubic-bezier(.2,.8,.2,1); }
+.p-panorama--active .p-panorama__rule { animation: p-panorama-rule-in .75s .8s both cubic-bezier(.2,.8,.2,1); }
+
+@keyframes p-panorama-content-in {
+  from { opacity: 0; transform: translateY(42px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes p-panorama-rule-in {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}

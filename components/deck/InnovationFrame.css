@@ -1,0 +1,13 @@
+.p-innovation { display: grid; grid-template-columns: 43% 57%; background: #e9e3d8; }
+.p-innovation__media { position: relative; overflow: hidden; background: #08121b; }
+.p-innovation__media img { width: 100%; height: 100%; object-fit: cover; }
+.p-innovation__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,15,25,.05), rgba(0,15,25,.62)); }
+.p-innovation__scan { position: absolute; left: 0; top: 50%; z-index: 2; width: 100%; height: 3px; background: #75e6ff; box-shadow: 0 0 30px 8px rgba(65,211,255,.55); }
+.p-innovation__media-label { position: absolute; left: 36px; bottom: 34px; z-index: 3; color: rgba(255,255,255,.72); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.p-innovation__content { padding: 76px 74px; }
+.p-innovation .p-section-title { font-size: 68px; }
+.p-innovation__milestones { margin-top: 58px; border-top: 1px solid rgba(24,23,20,.17); }
+.p-innovation__milestone { display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 25px 0; border-bottom: 1px solid rgba(24,23,20,.17); }
+.p-innovation__milestone > span { color: var(--p-copper); font-family: var(--p-serif); font-size: 26px; }
+.p-innovation__milestone h3 { margin: 0 0 7px; font-family: var(--p-serif); font-size: 24px; font-weight: 400; }
+.p-innovation__milestone p { margin: 0; max-width: 520px; color: var(--p-ink-soft); font-size: 13px; line-height: 1.5; }

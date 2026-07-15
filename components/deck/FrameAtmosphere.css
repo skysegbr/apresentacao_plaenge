@@ -1,0 +1,134 @@
+.p-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .65s ease;
+}
+
+.p-atmosphere--active { opacity: 1; }
+
+.p-atmosphere__ring,
+.p-atmosphere__sweep,
+.p-atmosphere__coordinate,
+.p-atmosphere__lines,
+.p-atmosphere__dots,
+.p-atmosphere__bars { display: none; }
+
+.p-atmosphere__ring {
+  position: absolute;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.p-atmosphere__sweep {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  box-shadow: 0 0 18px currentColor;
+}
+
+.p-atmosphere__coordinate {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.p-atmosphere__lines span,
+.p-atmosphere__dots span,
+.p-atmosphere__bars span { display: block; }
+
+/* Abertura: linhas estruturais e órbita sobre a cidade. */
+.p-atmosphere--cover { color: rgba(231,178,151,.38); }
+.p-atmosphere--cover .p-atmosphere__ring { display: block; right: 122px; top: 138px; width: 290px; height: 290px; }
+.p-atmosphere--cover .p-atmosphere__ring--inner { right: 172px; top: 188px; width: 190px; height: 190px; border-style: dashed; }
+.p-atmosphere--cover .p-atmosphere__lines { display: flex; position: absolute; right: 100px; bottom: 56px; gap: 23px; height: 260px; }
+.p-atmosphere--cover .p-atmosphere__lines span { width: 1px; height: 100%; background: currentColor; transform-origin: bottom; }
+.p-atmosphere--cover.p-atmosphere--active .p-atmosphere__ring { animation: p-atmosphere-orbit 14s linear infinite; }
+.p-atmosphere--cover.p-atmosphere--active .p-atmosphere__lines span { animation: p-atmosphere-rise 1.3s calc(.5s + var(--p-atmosphere-index) * .12s) both cubic-bezier(.2,.8,.2,1); }
+
+/* Origem: marcas de filme e pulso histórico. */
+.p-atmosphere--origin { color: rgba(167,93,66,.42); }
+.p-atmosphere--origin .p-atmosphere__lines { display: flex; position: absolute; left: 42%; top: 0; width: 48%; height: 100%; justify-content: space-around; }
+.p-atmosphere--origin .p-atmosphere__lines span { width: 1px; height: 100%; background: linear-gradient(transparent, currentColor, transparent); }
+.p-atmosphere--origin .p-atmosphere__dots { display: block; position: absolute; right: 92px; top: 202px; }
+.p-atmosphere--origin .p-atmosphere__dots span { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.p-atmosphere--origin .p-atmosphere__dots span:nth-child(2) { top: 72px; }
+.p-atmosphere--origin .p-atmosphere__dots span:nth-child(3) { top: 144px; }
+.p-atmosphere--origin.p-atmosphere--active .p-atmosphere__lines span { animation: p-atmosphere-film 4s calc(var(--p-atmosphere-index) * .7s) infinite ease-in-out; }
+.p-atmosphere--origin.p-atmosphere--active .p-atmosphere__dots span { animation: p-atmosphere-pulse 2s calc(var(--p-atmosphere-index) * .35s) infinite ease-out; }
+
+/* Essência: sistema orbital discreto. */
+.p-atmosphere--essence { color: rgba(213,161,132,.28); }
+.p-atmosphere--essence .p-atmosphere__ring { display: block; left: 440px; bottom: -210px; width: 520px; height: 520px; }
+.p-atmosphere--essence .p-atmosphere__ring--inner { left: 535px; bottom: -115px; width: 330px; height: 330px; border-style: dashed; }
+.p-atmosphere--essence .p-atmosphere__dots { display: block; position: absolute; left: 688px; bottom: 34px; }
+.p-atmosphere--essence .p-atmosphere__dots span { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: currentColor; transform: translate(-50%,-50%); }
+.p-atmosphere--essence .p-atmosphere__dots span:nth-child(2) { left: 110px; top: -85px; }
+.p-atmosphere--essence .p-atmosphere__dots span:nth-child(3) { left: -132px; top: -125px; }
+.p-atmosphere--essence.p-atmosphere--active .p-atmosphere__ring { animation: p-atmosphere-orbit 18s linear infinite; }
+.p-atmosphere--essence.p-atmosphere--active .p-atmosphere__ring--inner { animation-direction: reverse; animation-duration: 12s; }
+.p-atmosphere--essence.p-atmosphere--active .p-atmosphere__dots span { animation: p-atmosphere-pulse 2.6s calc(var(--p-atmosphere-index) * .45s) infinite ease-out; }
+
+/* Escala: gráfico em construção. */
+.p-atmosphere--scale { color: rgba(167,93,66,.48); }
+.p-atmosphere--scale .p-atmosphere__bars { display: flex; position: absolute; right: 92px; top: 96px; align-items: flex-end; gap: 13px; width: 220px; height: 150px; padding-bottom: 12px; border-bottom: 1px solid rgba(24,23,20,.16); }
+.p-atmosphere--scale .p-atmosphere__bars span { width: 24px; height: calc(42px + var(--p-atmosphere-index) * 20px); background: color-mix(in srgb, currentColor 58%, transparent); transform-origin: bottom; }
+.p-atmosphere--scale .p-atmosphere__coordinate { display: block; right: 91px; top: 268px; color: rgba(24,23,20,.36); }
+.p-atmosphere--scale.p-atmosphere--active .p-atmosphere__bars span { animation: p-atmosphere-rise 1.2s calc(.35s + var(--p-atmosphere-index) * .12s) both cubic-bezier(.2,.9,.2,1); }
+.p-atmosphere--scale.p-atmosphere--active .p-atmosphere__coordinate { animation: p-atmosphere-fade-up 1s 1s both; }
+
+/* Território: três beacons geográficos. */
+.p-atmosphere--territory { color: rgba(229,179,151,.8); }
+.p-atmosphere--territory .p-atmosphere__dots { display: block; position: absolute; inset: 0; }
+.p-atmosphere--territory .p-atmosphere__dots span { position: absolute; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
+.p-atmosphere--territory .p-atmosphere__dots span:nth-child(1) { right: 345px; top: 230px; }
+.p-atmosphere--territory .p-atmosphere__dots span:nth-child(2) { right: 205px; top: 450px; }
+.p-atmosphere--territory .p-atmosphere__dots span:nth-child(3) { right: 420px; top: 640px; }
+.p-atmosphere--territory .p-atmosphere__coordinate { display: block; right: 62px; bottom: 62px; color: rgba(255,255,255,.52); }
+.p-atmosphere--territory.p-atmosphere--active .p-atmosphere__dots span { animation: p-atmosphere-beacon 2.3s calc(var(--p-atmosphere-index) * .55s) infinite ease-out; }
+
+/* Inovação: HUD, órbita e varredura secundária. */
+.p-atmosphere--innovation { color: rgba(74,210,255,.38); }
+.p-atmosphere--innovation .p-atmosphere__ring { display: block; left: 88px; top: 300px; width: 310px; height: 310px; border-style: dashed; }
+.p-atmosphere--innovation .p-atmosphere__ring--inner { left: 148px; top: 360px; width: 190px; height: 190px; border-style: solid; }
+.p-atmosphere--innovation .p-atmosphere__sweep { display: block; left: 0; top: 50%; width: 43%; }
+.p-atmosphere--innovation .p-atmosphere__coordinate { display: block; left: 42px; top: 48px; color: rgba(255,255,255,.56); }
+.p-atmosphere--innovation.p-atmosphere--active .p-atmosphere__ring { animation: p-atmosphere-orbit 9s linear infinite; }
+.p-atmosphere--innovation.p-atmosphere--active .p-atmosphere__ring--inner { animation-direction: reverse; animation-duration: 6s; }
+.p-atmosphere--innovation.p-atmosphere--active .p-atmosphere__sweep { animation: p-atmosphere-scan-y 3.2s infinite ease-in-out; }
+
+/* Viver: linhas de fachada em deriva lenta. */
+.p-atmosphere--living { color: rgba(238,185,158,.34); }
+.p-atmosphere--living .p-atmosphere__lines { display: flex; position: absolute; right: 50px; bottom: 34px; width: 650px; height: 330px; gap: 74px; transform: rotate(-12deg); }
+.p-atmosphere--living .p-atmosphere__lines span { width: 1px; height: 100%; background: linear-gradient(transparent, currentColor, transparent); }
+.p-atmosphere--living .p-atmosphere__ring { display: block; right: 76px; bottom: 58px; width: 230px; height: 230px; }
+.p-atmosphere--living.p-atmosphere--active .p-atmosphere__lines { animation: p-atmosphere-drift 7s infinite alternate ease-in-out; }
+.p-atmosphere--living.p-atmosphere--active .p-atmosphere__ring { animation: p-atmosphere-pulse-ring 3s infinite ease-in-out; }
+
+/* Encerramento: luz atravessando o horizonte. */
+.p-atmosphere--finale { color: rgba(239,183,154,.5); }
+.p-atmosphere--finale .p-atmosphere__sweep { display: block; left: 6%; right: 6%; bottom: 160px; }
+.p-atmosphere--finale .p-atmosphere__dots { display: flex; position: absolute; right: 104px; top: 120px; gap: 18px; }
+.p-atmosphere--finale .p-atmosphere__dots span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.p-atmosphere--finale.p-atmosphere--active .p-atmosphere__sweep { animation: p-atmosphere-horizon 2.2s .5s both cubic-bezier(.2,.8,.2,1); }
+.p-atmosphere--finale.p-atmosphere--active .p-atmosphere__dots span { animation: p-atmosphere-pulse 2.4s calc(.5s + var(--p-atmosphere-index) * .35s) infinite ease-out; }
+
+@keyframes p-atmosphere-orbit { to { transform: rotate(360deg); } }
+@keyframes p-atmosphere-rise { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes p-atmosphere-film { 0%,100% { opacity: .12; transform: translateY(-3%); } 50% { opacity: .75; transform: translateY(3%); } }
+@keyframes p-atmosphere-pulse { 0% { opacity: 0; box-shadow: 0 0 0 0 currentColor; } 35% { opacity: 1; } 100% { opacity: 0; box-shadow: 0 0 0 18px transparent; } }
+@keyframes p-atmosphere-beacon { 0% { opacity: .15; box-shadow: 0 0 0 0 currentColor; } 45% { opacity: 1; } 100% { opacity: .15; box-shadow: 0 0 0 24px transparent; } }
+@keyframes p-atmosphere-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes p-atmosphere-scan-y { 0%,100% { transform: translateY(-260px); opacity: 0; } 25%,75% { opacity: 1; } 50% { transform: translateY(260px); opacity: .35; } }
+@keyframes p-atmosphere-drift { from { transform: rotate(-12deg) translateX(-24px); opacity: .35; } to { transform: rotate(-12deg) translateX(34px); opacity: .9; } }
+@keyframes p-atmosphere-pulse-ring { 0%,100% { transform: scale(.94); opacity: .28; } 50% { transform: scale(1.04); opacity: .8; } }
+@keyframes p-atmosphere-horizon { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .p-atmosphere * { animation: none !important; }
+}
